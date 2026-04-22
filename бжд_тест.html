@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    line-height: 1.6;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 40px 32px 32px;
+  }
+  .header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+  .header p { opacity: 0.8; font-size: 0.95rem; margin-bottom: 4px; }
+  .meta-bar {
+    background: white;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 16px 32px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  .meta-item { display: flex; align-items: center; gap: 6px; }
+  .meta-item strong { color: #1a1a2e; }
+  .grades-bar {
+    background: #fff8e1;
+    border-bottom: 2px solid #ffe082;
+    padding: 12px 32px;
+    font-size: 0.85rem;
+    color: #555;
+    display: flex; gap: 20px; flex-wrap: wrap;
+  }
+  .grade-item { background: #fff3cd; border-radius: 12px; padding: 3px 12px; border: 1px solid #ffc107; color: #856404; font-weight: 500; }
+  .container {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 16px;
+  }
+  .question {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #e8eaf0;
+  }
+  .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: #f7f8fc;
+    border-bottom: 1px solid #e8eaf0;
+  }
+  .q-num { font-weight: 700; color: #0f3460; font-size: 0.9rem; }
+  .q-type {
+    font-size: 0.75rem;
+    background: #e8edf8;
+    color: #3a5fc8;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .q-text {
+    padding: 18px 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #1a1a2e;
+    white-space: pre-wrap;
+  }
+  .answers { padding: 4px 20px 16px; }
+  .answer {
+    padding: 8px 12px;
+    margin: 5px 0;
+    border-radius: 8px;
+    font-size: 0.92rem;
+  }
+  .answer.correct {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border-left: 3px solid #4caf50;
+  }
+  .answer.wrong {
+    background: #fafafa;
+    color: #555;
+    border-left: 3px solid #e0e0e0;
+  }
+  .seq-answer {
+    background: #e3f2fd;
+    color: #0d47a1;
+    border-left: 3px solid #2196f3;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    margin: 5px 0;
+  }
+  .match-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin: 5px 0;
+  }
+  .match-table th {
+    background: #e3f2fd;
+    color: #0d47a1;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .match-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .match-left { color: #1a1a2e; font-weight: 500; width: 30%; }
+  .match-right { color: #333; }
+  .match-table tr:last-child td { border-bottom: none; }
+  .match-table tr:nth-child(even) td { background: #fafafa; }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.8rem;
+    padding: 24px;
+    margin-top: 8px;
+  }
+  @media (max-width: 600px) {
+    .header { padding: 24px 16px; }
+    .meta-bar { padding: 12px 16px; gap: 16px; }
+    .grades-bar { padding: 10px 16px; }
+    .container { margin: 16px auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📋 Тест</h1>
+  <p>Безопасность жизнедеятельности (БЖД)</p>
+  <p>Бакалавриат / Специалитет</p>
+</div>
+
+<div class="meta-bar">
+  <div class="meta-item">📝 <strong>Вопросов в банке:</strong> 90</div>
+  <div class="meta-item">🎯 <strong>Выдаётся на тест:</strong> 30</div>
+  <div class="meta-item">⏱ <strong>Ограничение времени:</strong> 01:30:00</div>
+  <div class="meta-item">🔀 <strong>Вопросы и ответы перемешиваются</strong></div>
+</div>
+
+<div class="grades-bar">
+  <strong>Система оценок:</strong>
+  <span class="grade-item">Оценка 5 — от 90%</span><span class="grade-item">Оценка 4 — от 80%</span><span class="grade-item">Оценка 3 — от 60%</span><span class="grade-item">Оценка 2 — от 40%</span><span class="grade-item">Оценка 1 — менее предыдущего порога</span><span class="grade-item">Оценка 0 — менее предыдущего порога</span>
+</div>
+
+<div class="container">
+
+<div class="question" id="q1">
+  <div class="q-header">
+    <span class="q-num">Вопрос 1</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Что входит в состав окружающей среды</div>
+  <div class="answers"><div class="answer correct">✅ Человек</div><div class="answer correct">✅ Техносфера</div><div class="answer correct">✅ Биосфера</div><div class="answer correct">✅ Космос</div><div class="answer wrong">❌ Энергетика</div></div>
+</div>
+
+<div class="question" id="q2">
+  <div class="q-header">
+    <span class="q-num">Вопрос 2</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие системы вы знаете</div>
+  <div class="answers"><div class="answer correct">✅ человек – природная (окружающая) среда</div><div class="answer correct">✅ человек – машина – среда рабочей зоны</div><div class="answer correct">✅ человек – городская (бытовая) среда</div></div>
+</div>
+
+<div class="question" id="q3">
+  <div class="q-header">
+    <span class="q-num">Вопрос 3</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие опасности существуют</div>
+  <div class="answers"><div class="answer correct">✅ Естественные опасности</div><div class="answer correct">✅ Техногенные опасности</div><div class="answer correct">✅ Антропогенные опасности</div><div class="answer correct">✅ Глобальные опасности</div><div class="answer wrong">❌ Производственные опасности</div></div>
+</div>
+
+<div class="question" id="q4">
+  <div class="q-header">
+    <span class="q-num">Вопрос 4</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Безопасность жизнедеятельности человека в техносфере, какие её виды вы знаете</div>
+  <div class="answers"><div class="answer correct">✅ Экологическая безопасность</div><div class="answer correct">✅ Промышленная безопасность</div><div class="answer correct">✅ Производственная безопасность</div><div class="answer correct">✅ Пожарная безопасность</div><div class="answer correct">✅ Транспортная безопасность</div><div class="answer wrong">❌ Гражданская безопасность</div></div>
+</div>
+
+<div class="question" id="q5">
+  <div class="q-header">
+    <span class="q-num">Вопрос 5</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Что такое чрезвычайная ситуация</div>
+  <div class="answers"><div class="answer correct">✅ это обстановка на определенной территории или акватории, сложившаяся в результате аварии, катастрофы, стихийного или иного бедствия, которая может повлечь или повлекла за собой человеческие жертвы, ущерб здоровью людей или окружающей среде, значительные материальные потери.</div><div class="answer wrong">❌ обстановка на определенной территории или акватории, сложившаяся в результате источника чрезвычайной ситуации, которая может повлечь или повлекла за собой человеческие жертвы, ущерб здоровью людей и (или) окружающей природной среде, значительные материальные потери и нарушение условий жизнедеятельности людей.</div><div class="answer wrong">❌ это такое явление, которое вызывает разрушение природной среды, среды жизнедеятельности человека, приносит страдания и даже гибель людей.</div></div>
+</div>
+
+<div class="question" id="q6">
+  <div class="q-header">
+    <span class="q-num">Вопрос 6</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Управление безопасностью жизнедеятельности -</div>
+  <div class="answers"><div class="answer correct">✅ это управление охраной труда и обеспечением необходимых условий труда, управление охраной окружающей среды, обеспечением безопасности населения и территорий в чрезвычайных ситуациях.</div><div class="answer wrong">❌ это значит осознанно переводить объект управления из одного состояния (опасное) в другое (менее опасное).</div><div class="answer wrong">❌ это совокупность органов управления, реализующая определенными методами функции управления в целях достижения заданного, социально приемлемого уровня безопасности.</div></div>
+</div>
+
+<div class="question" id="q7">
+  <div class="q-header">
+    <span class="q-num">Вопрос 7</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Конечная цель управления безопасностью жизнедеятельности –</div>
+  <div class="answers"><div class="answer correct">✅ обеспечение заданного уровня безопасности системы «человек – среда обитания»</div><div class="answer wrong">❌ предотвращение, снижение риска возникновения и масштабов последствий чрезвычайных ситуаций</div><div class="answer wrong">❌ обеспечение экологической безопасности</div></div>
+</div>
+
+<div class="question" id="q8">
+  <div class="q-header">
+    <span class="q-num">Вопрос 8</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">К средствам управления БЖД относятся:</div>
+  <div class="answers"><div class="answer correct">✅ образование (подготовка) населения</div><div class="answer correct">✅ воспитание культуры безопасного поведения</div><div class="answer correct">✅ профессиональное обучение</div><div class="answer correct">✅ профессиональный отбор</div><div class="answer correct">✅ медицинский отбор</div><div class="answer correct">✅ психологические воздействия на субъекты управления</div><div class="answer correct">✅ рационализация режимов труда и отдыха</div><div class="answer correct">✅ технические и организационные средства коллективной защиты (СКЗ)</div><div class="answer correct">✅ средства индивидуальной защиты (СИЗ)</div><div class="answer correct">✅ система льгот и компенсаций</div></div>
+</div>
+
+<div class="question" id="q9">
+  <div class="q-header">
+    <span class="q-num">Вопрос 9</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">На какие основные области управления безопасностью жизнедеятельности делится законодательство в РФ</div>
+  <div class="answers"><div class="answer correct">✅ охраны труда</div><div class="answer correct">✅ защиты окружающей среды</div><div class="answer correct">✅ защита населения и территорий от чрезвычайных ситуаций и их последствий</div><div class="answer wrong">❌ защита человека и окружающей среды</div></div>
+</div>
+
+<div class="question" id="q10">
+  <div class="q-header">
+    <span class="q-num">Вопрос 10</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Управление экологической безопасностью и охраной окружающей среды осуществляет</div>
+  <div class="answers"><div class="answer correct">✅ Министерство природных ресурсов и экологии Российской Федерации</div><div class="answer wrong">❌ Министерство Российской Федерации по делам гражданской обороны, чрезвычайным ситуациям и ликвидации последствий стихийных бедствий</div><div class="answer wrong">❌ Федеральное медико-биологическое агентство (ФМБА России)</div></div>
+</div>
+
+<div class="question" id="q11">
+  <div class="q-header">
+    <span class="q-num">Вопрос 11</span>
+    <span class="q-type">Установить соответствие</span>
+  </div>
+  <div class="q-text">Уровень террористической опасности на отдельных участках территории Российской Федерации (объектах) устанавливается  (установите соответствие):</div>
+  <div class="answers"><table class="match-table"><tr><th>Понятие</th><th>Определение</th></tr><tr><td class="match-left">повышенный ("синий")</td><td class="match-right">при наличии требующей подтверждения информации о реальной возможности совершения террористического акта</td></tr><tr><td class="match-left">высокий ("желтый")</td><td class="match-right">при наличии подтвержденной информации о реальной возможности совершения террористического акта</td></tr><tr><td class="match-left">критический ("красный")</td><td class="match-right">при наличии информации о совершенном террористическом акте либо о совершении действий, создающих непосредственную угрозу террористического акта</td></tr></table></div>
+</div>
+
+<div class="question" id="q12">
+  <div class="q-header">
+    <span class="q-num">Вопрос 12</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">К какому уровню террористической опасности относятся следующие мероприятия:
+внеплановые мероприятия по проверке информации о возможном совершении террористического акта</div>
+  <div class="answers"><div class="answer correct">✅ повышенный ("синий")</div><div class="answer wrong">❌ высокий ("желтый")</div><div class="answer wrong">❌ критический ("красный")</div></div>
+</div>
+
+<div class="question" id="q13">
+  <div class="q-header">
+    <span class="q-num">Вопрос 13</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">К какому уровню террористической опасности относятся следующие мероприятия:
+реализация внеплановых мер по организации розыска на воздушном, водном, автомобильном, железнодорожном транспорте, а также на наиболее вероятных объектах террористических посягательств лиц,</div>
+  <div class="answers"><div class="answer wrong">❌ повышенный ("синий")</div><div class="answer correct">✅ высокий ("желтый")</div><div class="answer wrong">❌ критический ("красный")</div></div>
+</div>
+
+<div class="question" id="q14">
+  <div class="q-header">
+    <span class="q-num">Вопрос 14</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">К какому уровню террористической опасности относятся следующие мероприятия:
+приведение в состояние готовности группировки сил и средств, созданной для проведения контртеррористической операции</div>
+  <div class="answers"><div class="answer wrong">❌ повышенный ("синий")</div><div class="answer wrong">❌ высокий ("желтый")</div><div class="answer correct">✅ критический ("красный")</div></div>
+</div>
+
+<div class="question" id="q15">
+  <div class="q-header">
+    <span class="q-num">Вопрос 15</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">В зависимости от возможных последствий от совершения террористического акта в местах массового пребывания людей они делятся на категории</div>
+  <div class="answers"><div class="answer wrong">❌ 1 категория</div><div class="answer wrong">❌ 2 категории</div><div class="answer correct">✅ 3 категории</div></div>
+</div>
+
+<div class="question" id="q16">
+  <div class="q-header">
+    <span class="q-num">Вопрос 16</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">В какой стране впервые появилось понятие «терроризм»?</div>
+  <div class="answers"><div class="answer correct">✅ Франция</div><div class="answer wrong">❌ Великобритания</div><div class="answer wrong">❌ США</div><div class="answer wrong">❌ Ирак</div></div>
+</div>
+
+<div class="question" id="q17">
+  <div class="q-header">
+    <span class="q-num">Вопрос 17</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Что не является главной целью террористов?</div>
+  <div class="answers"><div class="answer correct">✅ уничтожение противника</div><div class="answer wrong">❌ психологическое воздействие</div><div class="answer wrong">❌ самореклама</div><div class="answer wrong">❌ способ достижения цели</div></div>
+</div>
+
+<div class="question" id="q18">
+  <div class="q-header">
+    <span class="q-num">Вопрос 18</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Главный способ финансирования террористической деятельности?</div>
+  <div class="answers"><div class="answer correct">✅ криминальная деятельность</div><div class="answer wrong">❌ банковские вложения</div><div class="answer wrong">❌ частные пожертвования</div><div class="answer wrong">❌ правительственные ассигнования</div></div>
+</div>
+
+<div class="question" id="q19">
+  <div class="q-header">
+    <span class="q-num">Вопрос 19</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Какие причины терроризма не являются политическими?</div>
+  <div class="answers"><div class="answer correct">✅ возрастание социальной дифференциации</div><div class="answer wrong">❌ столкновение интересов двух государств</div><div class="answer wrong">❌ разжигание национальной розни</div><div class="answer wrong">❌ недовольство деятельностью правительства</div></div>
+</div>
+
+<div class="question" id="q20">
+  <div class="q-header">
+    <span class="q-num">Вопрос 20</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Термин «терроризм» и «террор» стал широко употребляться со времён?</div>
+  <div class="answers"><div class="answer correct">✅ Французской буржуазной революции 1789 г.</div><div class="answer wrong">❌ Английской буржуазной революции XVII в.</div><div class="answer wrong">❌ Великой октябрьской социалистической революции в России в 1917 г.</div><div class="answer wrong">❌ Нидерландской революции XVI в.</div></div>
+</div>
+
+<div class="question" id="q21">
+  <div class="q-header">
+    <span class="q-num">Вопрос 21</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Несмотря на отсутствие общепринятого определения понятия «терроризм», тем не менее, практически все его определения трактуют «терроризм» как способ решения ?</div>
+  <div class="answers"><div class="answer correct">✅ Политических проблем методом насилия</div><div class="answer wrong">❌ Политических проблем путем убеждения</div><div class="answer wrong">❌ Экономических проблем путем реформирования</div><div class="answer wrong">❌ Экономических проблем методом насилия</div></div>
+</div>
+
+<div class="question" id="q22">
+  <div class="q-header">
+    <span class="q-num">Вопрос 22</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Назовите одни из методов террористов?</div>
+  <div class="answers"><div class="answer correct">✅ взрывы и поджоги мест массового нахождения людей, захват больниц, роддомов и др.</div><div class="answer wrong">❌ обещание материальных благ и льгот населению</div><div class="answer wrong">❌ правовое урегулирование проблемных ситуаций</div></div>
+</div>
+
+<div class="question" id="q23">
+  <div class="q-header">
+    <span class="q-num">Вопрос 23</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие существуют виды терроризма?</div>
+  <div class="answers"><div class="answer correct">✅ криминальный терроризм</div><div class="answer correct">✅ политический терроризм</div><div class="answer correct">✅ терроризм на почве религиозных мотивов</div><div class="answer correct">✅ разжигание межнациональных конфликтов</div></div>
+</div>
+
+<div class="question" id="q24">
+  <div class="q-header">
+    <span class="q-num">Вопрос 24</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Что применяется в технологическом терроризме?</div>
+  <div class="answers"><div class="answer correct">✅ ядерное, химическое и биологическое оружие</div><div class="answer wrong">❌ Технические средства, такие как танки, автомобили, самолеты и т.д.</div><div class="answer wrong">❌ Интернет и социальные сети</div></div>
+</div>
+
+<div class="question" id="q25">
+  <div class="q-header">
+    <span class="q-num">Вопрос 25</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Назовите и опишите классификацию терроризма по идеологической основе и сфере проявления ?</div>
+  <div class="answers"><div class="answer correct">✅ политический</div><div class="answer correct">✅ государственный</div><div class="answer correct">✅ религиозный</div><div class="answer correct">✅ националистический</div><div class="answer correct">✅ общеуголовный</div><div class="answer correct">✅ криминальный</div></div>
+</div>
+
+<div class="question" id="q26">
+  <div class="q-header">
+    <span class="q-num">Вопрос 26</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Как классифицированы ЧС по признакам</div>
+  <div class="answers"><div class="answer correct">✅ по количеству людей, пострадавших в этих ситуациях</div><div class="answer correct">✅ по количеству людей, у которых были нарушены условия жизнедеятельности</div><div class="answer correct">✅ по размеру материального ущерба</div><div class="answer correct">✅ по границам зон распространения поражающих факторов</div><div class="answer wrong">❌ по источникам возникновения</div></div>
+</div>
+
+<div class="question" id="q27">
+  <div class="q-header">
+    <span class="q-num">Вопрос 27</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Как классифицированы ЧС территориально</div>
+  <div class="answers"><div class="answer correct">✅ локальные</div><div class="answer correct">✅ местные</div><div class="answer correct">✅ территориальные</div><div class="answer correct">✅ региональные</div><div class="answer correct">✅ федеральные</div><div class="answer correct">✅ трансграничные</div><div class="answer wrong">❌ городские</div></div>
+</div>
+
+<div class="question" id="q28">
+  <div class="q-header">
+    <span class="q-num">Вопрос 28</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Как классифицированы ЧС по источникам возникновения</div>
+  <div class="answers"><div class="answer correct">✅ стихийные бедствия</div><div class="answer correct">✅ техногенные катастрофы</div><div class="answer correct">✅ антропогенные и экологические катастрофы</div><div class="answer correct">✅ социально-политические конфликты</div><div class="answer wrong">❌ стихийные катастрофы</div></div>
+</div>
+
+<div class="question" id="q29">
+  <div class="q-header">
+    <span class="q-num">Вопрос 29</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Сколько типовых фаз развития ЧС вы знаете</div>
+  <div class="answers"><div class="answer wrong">❌ 1</div><div class="answer wrong">❌ 2</div><div class="answer wrong">❌ 3</div><div class="answer wrong">❌ 4</div><div class="answer correct">✅ 5</div><div class="answer wrong">❌ 6</div></div>
+</div>
+
+<div class="question" id="q30">
+  <div class="q-header">
+    <span class="q-num">Вопрос 30</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие неотложные мероприятия необходимо выполнить при ЧС</div>
+  <div class="answers"><div class="answer correct">✅ устройство проездов в завалах и на загрязненных участках</div><div class="answer correct">✅ оборудование временных путей движения транспорта, то есть колонных путей</div><div class="answer correct">✅ локализация аварий на сетях коммунально-энергетических систем, восстановление отдельных поврежденных участков энергетических и водопроводных сетей и сооружений</div><div class="answer correct">✅ укрепление и обрушение конструкций зданий и сооружений, препятствующих безопасному проведению спасательных работ</div><div class="answer wrong">❌ выполнять свои функции (планы, программы) в условиях возникновения чрезвычайных ситуаций, применения противником средств поражения, террористических актов и восстанавливать нарушенное производство</div></div>
+</div>
+
+<div class="question" id="q31">
+  <div class="q-header">
+    <span class="q-num">Вопрос 31</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Научные знания в БЖД опираются несколько принципов, сколько их</div>
+  <div class="answers"><div class="answer wrong">❌ 1</div><div class="answer wrong">❌ 2</div><div class="answer wrong">❌ 3</div><div class="answer wrong">❌ 4</div><div class="answer wrong">❌ 5</div><div class="answer correct">✅ 6</div></div>
+</div>
+
+<div class="question" id="q32">
+  <div class="q-header">
+    <span class="q-num">Вопрос 32</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие возможные варианты взаимного положения зон опасности и зоны пребывания человека правильные</div>
+  <div class="answers"><div class="answer correct">✅ безопасная ситуация</div><div class="answer correct">✅ ситуация кратковременной или локальной опасности</div><div class="answer correct">✅ опасная ситуация</div><div class="answer correct">✅ условно безопасная ситуация</div><div class="answer wrong">❌ чрезвычайно опасная ситуация</div></div>
+</div>
+
+<div class="question" id="q33">
+  <div class="q-header">
+    <span class="q-num">Вопрос 33</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие группы принципов обеспечения безопасности по признаку реализации их вы знаете</div>
+  <div class="answers"><div class="answer correct">✅ организационные</div><div class="answer correct">✅ ориентирующие</div><div class="answer correct">✅ технические</div><div class="answer correct">✅ управленческие</div><div class="answer wrong">❌ безопасные</div></div>
+</div>
+
+<div class="question" id="q34">
+  <div class="q-header">
+    <span class="q-num">Вопрос 34</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие методы защиты информации вы знаете</div>
+  <div class="answers"><div class="answer correct">✅ законодательные</div><div class="answer correct">✅ административные</div><div class="answer correct">✅ технические</div><div class="answer wrong">❌ цифровые</div></div>
+</div>
+
+<div class="question" id="q35">
+  <div class="q-header">
+    <span class="q-num">Вопрос 35</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Определите какие виды мониторинга опасных и вредных факторов верные</div>
+  <div class="answers"><div class="answer correct">✅ Социально-гигиенический мониторинг</div><div class="answer correct">✅ Санитарно - токсический мониторинг</div><div class="answer correct">✅ Экологический мониторинг</div><div class="answer correct">✅ Биосферный мониторинг</div><div class="answer wrong">❌ Антропогенный мониторинг</div></div>
+</div>
+
+<div class="question" id="q36">
+  <div class="q-header">
+    <span class="q-num">Вопрос 36</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">По каким параметрам классифицируются негативные факторы</div>
+  <div class="answers"><div class="answer correct">✅ по признакам, характеризующим их свойства</div><div class="answer correct">✅ свойствам объекта защиты</div><div class="answer wrong">❌ природным факторам</div></div>
+</div>
+
+<div class="question" id="q37">
+  <div class="q-header">
+    <span class="q-num">Вопрос 37</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие негативные факторы среды обитания верные</div>
+  <div class="answers"><div class="answer correct">✅ природные факторы</div><div class="answer correct">✅ антропогенные факторы</div><div class="answer correct">✅ техногенные факторы</div><div class="answer wrong">❌ космические факторы</div></div>
+</div>
+
+<div class="question" id="q38">
+  <div class="q-header">
+    <span class="q-num">Вопрос 38</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Техногенными негативными факторами являются факторы, которые вызваны действием машин и технологий. К ним относятся:</div>
+  <div class="answers"><div class="answer correct">✅ аварии на химически опасных объектах</div><div class="answer correct">✅ аварии на радиационно опасных объектах</div><div class="answer correct">✅ аварии на транспорте</div><div class="answer correct">✅ аварии в коммунально-энергетических объектах</div><div class="answer wrong">❌ повышенная урбанизация территории</div><div class="answer wrong">❌ аномальные изменения ряда параметров биосферы</div><div class="answer wrong">❌ отсталость и несоответствия применяемых технологий современным требованиям</div></div>
+</div>
+
+<div class="question" id="q39">
+  <div class="q-header">
+    <span class="q-num">Вопрос 39</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Антропогенными факторами являются факторы, связанные и вызванные ошибочными или несанкционированными действиями людей, человеческой деятельностью, воздействующими на среду обитания продуктами своей деятельности. К ним относятся:</div>
+  <div class="answers"><div class="answer wrong">❌ аварии на химически опасных объектах</div><div class="answer wrong">❌ аварии на радиационно опасных объектах</div><div class="answer wrong">❌ аварии на транспорте</div><div class="answer wrong">❌ аварии в коммунально-энергетических объектах</div><div class="answer correct">✅ повышенная урбанизация территории</div><div class="answer correct">✅ аномальные изменения ряда параметров биосферы</div><div class="answer correct">✅ отсталость и несоответствия применяемых технологий современным требованиям</div><div class="answer correct">✅ опасности социально-политического характера (социальные, политические , экономические)</div><div class="answer correct">✅ насилование над личностью ( изнасилование , рэкет, организованная преступность)</div><div class="answer correct">✅ самоуничтожение личности , курение, алкоголь , наркотики)</div><div class="answer correct">✅ экстремизм (беспорядки, терроризм, гражданская война)</div></div>
+</div>
+
+<div class="question" id="q40">
+  <div class="q-header">
+    <span class="q-num">Вопрос 40</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">При оценке воздействия негативных факторов на человека следует учитывать степень влияния их на здоровье и жизнь человека</div>
+  <div class="answers"><div class="answer correct">✅ Загрязнение атмосферы</div><div class="answer correct">✅ Воздействие вибраций и акустических колебаний на человека</div><div class="answer correct">✅ Действие ионизирующих излучений на организм человека</div><div class="answer wrong">❌ Нарушения деятельности отдельных функций и систем организма</div></div>
+</div>
+
+<div class="question" id="q41">
+  <div class="q-header">
+    <span class="q-num">Вопрос 41</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Дайте определение понятия техносфера</div>
+  <div class="answers"><div class="answer correct">✅ регион биосферы, в прошлом преобразованный людьми с помощью прямого или косвенного воздействия технических средств в целях наилучшего соответствия своим материальным и социально-экономическим потребностям (техносфера – регион города или промышленной зоны, производственная или бытовая среда).</div><div class="answer wrong">❌ территория, обладающая общими характеристиками состояния биосферы или техносферы.</div><div class="answer wrong">❌ пространство, в котором совершается трудовая деятельность человека.</div></div>
+</div>
+
+<div class="question" id="q42">
+  <div class="q-header">
+    <span class="q-num">Вопрос 42</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие состояния взаимодействия в системе «человек–среда обитания» вы знаете</div>
+  <div class="answers"><div class="answer correct">✅ комфортное</div><div class="answer correct">✅ допустимое</div><div class="answer correct">✅ опасное</div><div class="answer correct">✅ чрезвычайно опасное</div><div class="answer wrong">❌ некомфортное</div></div>
+</div>
+
+<div class="question" id="q43">
+  <div class="q-header">
+    <span class="q-num">Вопрос 43</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Выберете производственные факторы влияющие на человека</div>
+  <div class="answers"><div class="answer correct">✅ Запыленность</div><div class="answer correct">✅ Загазованность воздуха</div><div class="answer correct">✅ Шум</div><div class="answer correct">✅ Вибрации</div><div class="answer correct">✅ Электромагнитные  поля</div><div class="answer correct">✅ Ионизирующие излучения</div><div class="answer correct">✅ Повышенные  или пониженные параметры атмосферного воздуха (температуры, влажности, подвижности воздуха, давления)</div><div class="answer correct">✅ Недостаточное  и неправильное освещение</div><div class="answer correct">✅ Монотонность деятельности</div><div class="answer correct">✅ Тяжёлый физический труд</div><div class="answer wrong">❌ Алкоголь</div></div>
+</div>
+
+<div class="question" id="q44">
+  <div class="q-header">
+    <span class="q-num">Вопрос 44</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Выберете бытовые факторы влияющие на человека</div>
+  <div class="answers"><div class="answer correct">✅ воздух, загрязнённый продуктами сгорания природного газа, выбросами ТЭС, промышленных предприятий, автотранспорта и мусоросжигающих устройств</div><div class="answer correct">✅ вода с избыточным содержанием вредных примесей</div><div class="answer correct">✅ недоброкачественная пища</div><div class="answer correct">✅ шум, инфразвук</div><div class="answer correct">✅ вибрации</div><div class="answer correct">✅ электромагнитные поля от бытовых приборов, телевизоров, дисплеев, ЛЭП, радиорелейных устройств</div><div class="answer correct">✅ ионизирующие излучения (естественный фон, медицинские обследования, фон от строительных материалов, излучения приборов, предметов быта</div><div class="answer correct">✅ медикаменты при избыточном и неправильном потреблении</div><div class="answer correct">✅ алкоголь</div><div class="answer correct">✅ табачный дым</div><div class="answer correct">✅ бактерии, аллергены</div><div class="answer wrong">❌ тяжёлый физический труд</div></div>
+</div>
+
+<div class="question" id="q45">
+  <div class="q-header">
+    <span class="q-num">Вопрос 45</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие виды системы безопасности вы знаете</div>
+  <div class="answers"><div class="answer correct">✅ систему личной и коллективной безопасности человека в процессе его жизнедеятельности</div><div class="answer correct">✅ систему охраны природной среды (биосферы)</div><div class="answer correct">✅ систему государственной безопасности</div><div class="answer correct">✅ систему глобальной безопасности</div></div>
+</div>
+
+<div class="question" id="q46">
+  <div class="q-header">
+    <span class="q-num">Вопрос 46</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">К основным тактическим свойствам относятся:</div>
+  <div class="answers"><div class="answer correct">✅ проходимость местности</div><div class="answer correct">✅ защитные свойства</div><div class="answer correct">✅ условия ориентирования</div><div class="answer correct">✅ наблюдения</div><div class="answer correct">✅ маскировки</div><div class="answer correct">✅ Условия ведения огня</div><div class="answer correct">✅ инженерного оборудования местности и водоснабжения</div></div>
+</div>
+
+<div class="question" id="q47">
+  <div class="q-header">
+    <span class="q-num">Вопрос 47</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">По характеру почвенно-растительного покрова различают:</div>
+  <div class="answers"><div class="answer correct">✅ пустынную</div><div class="answer correct">✅ степную</div><div class="answer correct">✅ лесную (лесистую)</div><div class="answer correct">✅ Болотистую</div><div class="answer correct">✅ лесисто-болотистую местности</div><div class="answer wrong">❌ каменистую</div></div>
+</div>
+
+<div class="question" id="q48">
+  <div class="q-header">
+    <span class="q-num">Вопрос 48</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">При измерении расстояний шаги считают парами. Пару шагов можно принимать в среднем за</div>
+  <div class="answers"><div class="answer correct">✅ 1,5</div><div class="answer wrong">❌ 1,6</div><div class="answer wrong">❌ 1,7</div><div class="answer wrong">❌ 1,8</div></div>
+</div>
+
+<div class="question" id="q49">
+  <div class="q-header">
+    <span class="q-num">Вопрос 49</span>
+    <span class="q-type">Установить последовательность</span>
+  </div>
+  <div class="q-text">Местность – это</div>
+  <div class="answers"><div class="seq-answer">✅ Правильная последовательность: часть земной поверхности → со всеми ее неровностями → и расположенными на ней объектами</div></div>
+</div>
+
+<div class="question" id="q50">
+  <div class="q-header">
+    <span class="q-num">Вопрос 50</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Определение сторон горизонта по Солнцу и часам. Время 19.00 солнце находится на</div>
+  <div class="answers"><div class="answer correct">✅ Запад</div><div class="answer wrong">❌ Север</div><div class="answer wrong">❌ Юг</div><div class="answer wrong">❌ Восток</div></div>
+</div>
+
+<div class="question" id="q51">
+  <div class="q-header">
+    <span class="q-num">Вопрос 51</span>
+    <span class="q-type">Установить последовательность</span>
+  </div>
+  <div class="q-text">Установление правильной последовательности. Оружие массового поражения (ОМП) – это</div>
+  <div class="answers"><div class="seq-answer">✅ Правильная последовательность: средства вооруженной борьбы, → обладающие огромной поражающей способностью и низкой избирательностью действия, → предназначенные для нанесения в короткие сроки массовых потерь → и разрушений на больших территориях и во всех сферах борьбы</div></div>
+</div>
+
+<div class="question" id="q52">
+  <div class="q-header">
+    <span class="q-num">Вопрос 52</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Когда и кем на планете было применено ядерное оружие против другой станы</div>
+  <div class="answers"><div class="answer correct">✅ США 1945</div><div class="answer wrong">❌ СССР 1952</div><div class="answer wrong">❌ Франция 1968</div><div class="answer wrong">❌ Германия 1945</div><div class="answer wrong">❌ Япония 1945</div></div>
+</div>
+
+<div class="question" id="q53">
+  <div class="q-header">
+    <span class="q-num">Вопрос 53</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">К существующим видам оружия массового поражения относятся</div>
+  <div class="answers"><div class="answer correct">✅ Ядерное оружие</div><div class="answer correct">✅ Химическое оружие</div><div class="answer correct">✅ Биологическое оружие (бактериологическое) оружие</div><div class="answer wrong">❌ Зажигательное оружие</div></div>
+</div>
+
+<div class="question" id="q54">
+  <div class="q-header">
+    <span class="q-num">Вопрос 54</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Основные поражающие факторы ядерного взрыва:</div>
+  <div class="answers"><div class="answer correct">✅ ударная волна</div><div class="answer correct">✅ световое излучение</div><div class="answer correct">✅ проникающая радиация радиоактивное заражение</div><div class="answer correct">✅ электромагнитный импульс</div><div class="answer wrong">❌ биохимический характер поражающего действия на организм</div></div>
+</div>
+
+<div class="question" id="q55">
+  <div class="q-header">
+    <span class="q-num">Вопрос 55</span>
+    <span class="q-type">Установить последовательность</span>
+  </div>
+  <div class="q-text">Установите правильную последовательность</div>
+  <div class="answers"><div class="seq-answer">✅ Правильная последовательность: Биологическим оружием называется → оружие массового поражения, → поражающее действие которого основано → на использовании биологических средств</div></div>
+</div>
+
+<div class="question" id="q56">
+  <div class="q-header">
+    <span class="q-num">Вопрос 56</span>
+    <span class="q-type">Установить последовательность</span>
+  </div>
+  <div class="q-text">Установление правильной последовательности.
+Военно-инженерное дело (подготовка) -военных дорог</div>
+  <div class="answers"><div class="seq-answer">✅ Правильная последовательность: часть военного искусства → изучает разделы предметов войсковой фортификации → военных мостов и переправ → войсковой маскировки → военных дорог → подрывного дела и заграждений → полевого водоснабжения</div></div>
+</div>
+
+<div class="question" id="q57">
+  <div class="q-header">
+    <span class="q-num">Вопрос 57</span>
+    <span class="q-type">Установить последовательность</span>
+  </div>
+  <div class="q-text">Установление правильной последовательности.Одиночный окоп для автоматчика (пулеметчика) устраивается сначала для стрельбы из положения</div>
+  <div class="answers"><div class="seq-answer">✅ Правильная последовательность: Лежа → С колена → Стоя</div></div>
+</div>
+
+<div class="question" id="q58">
+  <div class="q-header">
+    <span class="q-num">Вопрос 58</span>
+    <span class="q-type">Установить соответствие</span>
+  </div>
+  <div class="q-text">Установите соответствие</div>
+  <div class="answers"><table class="match-table"><tr><th>Понятие</th><th>Определение</th></tr><tr><td class="match-left"></td><td class="match-right">Противопехотная осколочная мина</td></tr><tr><td class="match-left"></td><td class="match-right">Противопехотная мина</td></tr><tr><td class="match-left"></td><td class="match-right">Противотанковая мина</td></tr></table></div>
+</div>
+
+<div class="question" id="q59">
+  <div class="q-header">
+    <span class="q-num">Вопрос 59</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Минно-взрывные заграждения в зависимости от наличия сил, средств, времени и вида боя, могут устанавливаться:</div>
+  <div class="answers"><div class="answer correct">✅ вручную</div><div class="answer correct">✅ механизированным способом</div><div class="answer correct">✅ дистанционно</div><div class="answer wrong">❌ автоматически</div></div>
+</div>
+
+<div class="question" id="q60">
+  <div class="q-header">
+    <span class="q-num">Вопрос 60</span>
+    <span class="q-type">Установить соответствие</span>
+  </div>
+  <div class="q-text">Установите соответствие</div>
+  <div class="answers"><table class="match-table"><tr><th>Понятие</th><th>Определение</th></tr><tr><td class="match-left"></td><td class="match-right">Гусеничный минный заградитель ГМЗ-3</td></tr><tr><td class="match-left"></td><td class="match-right">Установка разминирования УР-77 «Метеорит»</td></tr></table></div>
+</div>
+
+<div class="question" id="q61">
+  <div class="q-header">
+    <span class="q-num">Вопрос 61</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">На каком фронте наступает отделение</div>
+  <div class="answers"><div class="answer correct">✅ До 50м</div><div class="answer wrong">❌ До 100м</div><div class="answer wrong">❌ До 150м</div></div>
+</div>
+
+<div class="question" id="q62">
+  <div class="q-header">
+    <span class="q-num">Вопрос 62</span>
+    <span class="q-type">Установить последовательность</span>
+  </div>
+  <div class="q-text">Установите правильную последовательность
+Наступление –</div>
+  <div class="answers"><div class="seq-answer">✅ Правильная последовательность: вид боевых действий батальона → Оно ведется в целях разгрома противника и овладения назначенными рубежами → районами, (объектами)</div></div>
+</div>
+
+<div class="question" id="q63">
+  <div class="q-header">
+    <span class="q-num">Вопрос 63</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">На каком фронте обороняется отделение</div>
+  <div class="answers"><div class="answer wrong">❌ До 50м</div><div class="answer correct">✅ До 100м</div><div class="answer wrong">❌ До 150м</div></div>
+</div>
+
+<div class="question" id="q64">
+  <div class="q-header">
+    <span class="q-num">Вопрос 64</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">На каком фронте наступает взвод</div>
+  <div class="answers"><div class="answer correct">✅ До 300м</div><div class="answer wrong">❌ До 500м</div><div class="answer wrong">❌ До 200м</div></div>
+</div>
+
+<div class="question" id="q65">
+  <div class="q-header">
+    <span class="q-num">Вопрос 65</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">На каком фронте обороняется взвод</div>
+  <div class="answers"><div class="answer wrong">❌ До 400м</div><div class="answer correct">✅ До 500м</div><div class="answer wrong">❌ До 300м</div></div>
+</div>
+
+<div class="question" id="q66">
+  <div class="q-header">
+    <span class="q-num">Вопрос 66</span>
+    <span class="q-type">Установить соответствие</span>
+  </div>
+  <div class="q-text">Установите соответствие</div>
+  <div class="answers"><table class="match-table"><tr><th>Понятие</th><th>Определение</th></tr><tr><td class="match-left"></td><td class="match-right">Основной боевой танк М1А2 SEP «Абрамс».</td></tr><tr><td class="match-left"></td><td class="match-right">Боевая машина пехоты М2А3 ODS «Брэдли».</td></tr><tr><td class="match-left"></td><td class="match-right">Бронетранспортёр М113А3.</td></tr><tr><td class="match-left"></td><td class="match-right">Бронетранспортер М1126 «Страйкер».</td></tr></table></div>
+</div>
+
+<div class="question" id="q67">
+  <div class="q-header">
+    <span class="q-num">Вопрос 67</span>
+    <span class="q-type">Установить соответствие</span>
+  </div>
+  <div class="q-text">Установите соответствие</div>
+  <div class="answers"><table class="match-table"><tr><th>Понятие</th><th>Определение</th></tr><tr><td class="match-left"></td><td class="match-right">Многоцелевой автомобиль повышенной проходимости семейства «Хамви».</td></tr><tr><td class="match-left"></td><td class="match-right">155-мм самоходная гаубица М109А6 «Палладин».</td></tr><tr><td class="match-left"></td><td class="match-right">155-мм буксируемая гаубица М777А2.</td></tr><tr><td class="match-left"></td><td class="match-right">105-мм буксируемая гаубица М119А2.</td></tr></table></div>
+</div>
+
+<div class="question" id="q68">
+  <div class="q-header">
+    <span class="q-num">Вопрос 68</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Какие виды службы есть в немецкой армии.</div>
+  <div class="answers"><div class="answer wrong">❌ Основная обязательная военная служба</div><div class="answer wrong">❌ Прохождение учебных сборов</div><div class="answer wrong">❌ Бессрочная служба</div><div class="answer correct">✅ полностью профессиональная армия</div></div>
+</div>
+
+<div class="question" id="q69">
+  <div class="q-header">
+    <span class="q-num">Вопрос 69</span>
+    <span class="q-type">Установить соответствие</span>
+  </div>
+  <div class="q-text">Установите соответствие</div>
+  <div class="answers"><table class="match-table"><tr><th>Понятие</th><th>Определение</th></tr><tr><td class="match-left"></td><td class="match-right">Основной боевой танк «Леопард-2А6».</td></tr><tr><td class="match-left"></td><td class="match-right">Боевая машина пехоты«Мардер-1А3».</td></tr><tr><td class="match-left"></td><td class="match-right">Боевая машина пехоты «Пума».</td></tr></table></div>
+</div>
+
+<div class="question" id="q70">
+  <div class="q-header">
+    <span class="q-num">Вопрос 70</span>
+    <span class="q-type">Установить соответствие</span>
+  </div>
+  <div class="q-text">Установите соответствие</div>
+  <div class="answers"><table class="match-table"><tr><th>Понятие</th><th>Определение</th></tr><tr><td class="match-left"></td><td class="match-right">Боевая разведывательная машина «Лухс».</td></tr><tr><td class="match-left"></td><td class="match-right">Бронетранспортер «Фухс».</td></tr><tr><td class="match-left"></td><td class="match-right">Бронетранспортер «Динго АТФ».</td></tr></table></div>
+</div>
+
+<div class="question" id="q71">
+  <div class="q-header">
+    <span class="q-num">Вопрос 71</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Устав вооружённых сил подразделяются</div>
+  <div class="answers"><div class="answer correct">✅ Общевоинские</div><div class="answer correct">✅ Боевые</div></div>
+</div>
+
+<div class="question" id="q72">
+  <div class="q-header">
+    <span class="q-num">Вопрос 72</span>
+    <span class="q-type">Установить соответствие</span>
+  </div>
+  <div class="q-text">Установите соответствие</div>
+  <div class="answers"><table class="match-table"><tr><th>Понятие</th><th>Определение</th></tr><tr><td class="match-left">Устав внутренней службы вооруженных сил Российской Федерации</td><td class="match-right">Настоящий Устав определяет права и обязанности военнослужащих Вооруженных Сил Российской Федерации и взаимоотношения между ними, обязанности основных должностных лиц полка и его подразделений, а также правила внутреннего порядка.</td></tr><tr><td class="match-left">Дисциплинарный устав вооруженных сил Российской Федерации</td><td class="match-right">Настоящий Устав определяет сущность воинской дисциплины, обязанности военнослужащих по ее соблюдению, виды поощрений и дисциплинарных взысканий, права командиров (начальников) по их применению, а также порядок подачи и рассмотрения обращений (предложений, заявлений и жалоб)</td></tr><tr><td class="match-left">Устав гарнизонной и караульной служб вооруженных сил Российской Федерации</td><td class="match-right">Настоящий Устав определяет предназначение, порядок организации и несения гарнизонной и караульной служб, права и обязанности должностных лиц гарнизона и военнослужащих, несущих эти службы, а также регламентирует проведение гарнизонных мероприятий с участием войск</td></tr><tr><td class="match-left">Строевой устав вооруженных сил Российской Федерации</td><td class="match-right">Настоящий Устав определяет строевые приемы и движение без оружия и с оружием; строи подразделений и воинских частей в пешем порядке и на машинах; порядок выполнения воинского приветствия, проведения строевого смотра; положение Боевого знамени воинской части в строю, порядок совместного выноса и относа Государственного флага Российской Федерации и Боевого знамени воинской части; обязанности военнослужащих перед построением и в строю и требования к их строевому обучению, а также способы передвижения военнослужащих на поле боя и действия при внезапном нападении противника.</td></tr></table></div>
+</div>
+
+<div class="question" id="q73">
+  <div class="q-header">
+    <span class="q-num">Вопрос 73</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Какие уставы утверждены приказом министра обороны</div>
+  <div class="answers"><div class="answer correct">✅ Строевой устав Вооружённых Сил Российской Федерац</div><div class="answer wrong">❌ Устав внутренней службы Вооружённых Сил Российской Федерации</div><div class="answer wrong">❌ Устав гарнизонной и караульной служб Вооружённых Сил Российской Федерации</div><div class="answer wrong">❌ Дисциплинарный устав Вооружённых Сил Российской Федерации</div></div>
+</div>
+
+<div class="question" id="q74">
+  <div class="q-header">
+    <span class="q-num">Вопрос 74</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Укажите год принятия первого воинского устава</div>
+  <div class="answers"><div class="answer wrong">❌ 1607</div><div class="answer correct">✅ 1571</div><div class="answer wrong">❌ 1702</div></div>
+</div>
+
+<div class="question" id="q75">
+  <div class="q-header">
+    <span class="q-num">Вопрос 75</span>
+    <span class="q-type">Установить последовательность</span>
+  </div>
+  <div class="q-text">Установите правильную последовательность</div>
+  <div class="answers"><div class="seq-answer">✅ Правильная последовательность: Уставы Вооруженных Сил Российской Федерации → это свод законов воинской службы → Они служат законодательной основой решения задач по достижению высокой организованности → дисциплины и порядка → по совершенствованию боевой готовности армии и флота Российской Федерации</div></div>
+</div>
+
+<div class="question" id="q76">
+  <div class="q-header">
+    <span class="q-num">Вопрос 76</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие виды вооруженных сил России вы знаете</div>
+  <div class="answers"><div class="answer correct">✅ Сухопутные войска</div><div class="answer correct">✅ Военно-морской флот</div><div class="answer correct">✅ Воздушно-космические силы</div><div class="answer wrong">❌ Ракетные войска стратегического назначения (РВСН)</div><div class="answer wrong">❌ Воздушно-десантные войска</div></div>
+</div>
+
+<div class="question" id="q77">
+  <div class="q-header">
+    <span class="q-num">Вопрос 77</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие рода вооруженных сил России вы знаете</div>
+  <div class="answers"><div class="answer wrong">❌ Сухопутные войска</div><div class="answer wrong">❌ Военно-морской флот</div><div class="answer wrong">❌ Воздушно-космические силы</div><div class="answer correct">✅ Ракетные войска стратегического назначения (РВСН)</div><div class="answer correct">✅ Воздушно-десантные войска</div></div>
+</div>
+
+<div class="question" id="q78">
+  <div class="q-header">
+    <span class="q-num">Вопрос 78</span>
+    <span class="q-type">Установить последовательность</span>
+  </div>
+  <div class="q-text">Составьте правильную последовательность</div>
+  <div class="answers"><div class="seq-answer">✅ Правильная последовательность: Дивизия → Полк → Батальон → Рота → Взвод → Отделение</div></div>
+</div>
+
+<div class="question" id="q79">
+  <div class="q-header">
+    <span class="q-num">Вопрос 79</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Каким тяжелым вооружением вооружён мотострелковый батальон</div>
+  <div class="answers"><div class="answer correct">✅ БМП</div><div class="answer wrong">❌ Танк</div><div class="answer correct">✅ Самоходно-артиллерийская установка (миномёт)</div></div>
+</div>
+
+<div class="question" id="q80">
+  <div class="q-header">
+    <span class="q-num">Вопрос 80</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Кто является верховным главнокомандующим ВС РФ</div>
+  <div class="answers"><div class="answer correct">✅ Президент РФ</div><div class="answer wrong">❌ Министр обороны РФ</div><div class="answer wrong">❌ Председатель правительства</div></div>
+</div>
+
+<div class="question" id="q81">
+  <div class="q-header">
+    <span class="q-num">Вопрос 81</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Какие страны создали организацию БРИКС</div>
+  <div class="answers"><div class="answer correct">✅ Бразилия</div><div class="answer correct">✅ Россия</div><div class="answer correct">✅ Индия</div><div class="answer correct">✅ КНР</div><div class="answer correct">✅ ЮАР</div><div class="answer wrong">❌ Сербия</div></div>
+</div>
+
+<div class="question" id="q82">
+  <div class="q-header">
+    <span class="q-num">Вопрос 82</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Где находится штаб квартира НАТО</div>
+  <div class="answers"><div class="answer wrong">❌ Вашингтон</div><div class="answer wrong">❌ Нью-Йорк</div><div class="answer correct">✅ Брюссель</div><div class="answer wrong">❌ Берлин</div></div>
+</div>
+
+<div class="question" id="q83">
+  <div class="q-header">
+    <span class="q-num">Вопрос 83</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Кто возглавляет правительство Российской Федерации.</div>
+  <div class="answers"><div class="answer correct">✅ М.Мишустин</div><div class="answer wrong">❌ В.Зубков</div><div class="answer wrong">❌ Д.Медведев</div><div class="answer wrong">❌ В.Путин</div></div>
+</div>
+
+<div class="question" id="q84">
+  <div class="q-header">
+    <span class="q-num">Вопрос 84</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Когда началась специальная военная операция</div>
+  <div class="answers"><div class="answer correct">✅ 24 февраля 2022</div><div class="answer wrong">❌ 11 декабря 1994</div><div class="answer wrong">❌ 07 августа 1999</div></div>
+</div>
+
+<div class="question" id="q85">
+  <div class="q-header">
+    <span class="q-num">Вопрос 85</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Когда новые регионы (ЛНР, ДНР, Херсонская область, Запорожская область) вошли в состав Российской Федерации</div>
+  <div class="answers"><div class="answer correct">✅ 30 сентября 2022</div><div class="answer wrong">❌ 01 января 2014</div><div class="answer wrong">❌ 22 февраля 2022</div></div>
+</div>
+
+<div class="question" id="q86">
+  <div class="q-header">
+    <span class="q-num">Вопрос 86</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Основные положения Военной доктрины включают себя</div>
+  <div class="answers"><div class="answer correct">✅ Общие положения</div><div class="answer correct">✅ Военные опасности и военные угрозы Российской Федерации</div><div class="answer correct">✅ Военная политика Российской Федерации</div><div class="answer correct">✅ Военно-экономическое обеспечение обороны</div><div class="answer correct">✅ Военно-политическое и военно-техническое сотрудничество Российской Федерации с иностранными государствами</div><div class="answer wrong">❌ Демографическая политика Российской Федерации</div></div>
+</div>
+
+<div class="question" id="q87">
+  <div class="q-header">
+    <span class="q-num">Вопрос 87</span>
+    <span class="q-type">Установить последовательность</span>
+  </div>
+  <div class="q-text">Военная служба</div>
+  <div class="answers"><div class="seq-answer">✅ Правильная последовательность: один → из видов → федеральной → государственной → службы → в Российской Федерации</div></div>
+</div>
+
+<div class="question" id="q88">
+  <div class="q-header">
+    <span class="q-num">Вопрос 88</span>
+    <span class="q-type">Несколько правильных ответов</span>
+  </div>
+  <div class="q-text">Прохождение военной службы по контракту осуществляется:</div>
+  <div class="answers"><div class="answer correct">✅ гражданами Российской Федерации</div><div class="answer correct">✅ иностранными гражданами</div></div>
+</div>
+
+<div class="question" id="q89">
+  <div class="q-header">
+    <span class="q-num">Вопрос 89</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">При следования к месту военной службы и обратно</div>
+  <div class="answers"><div class="answer correct">✅ Военнослужащие считаются исполняющими обязанности</div><div class="answer wrong">❌ Военнослужащие не считаются исполняющими обязанности</div></div>
+</div>
+
+<div class="question" id="q90">
+  <div class="q-header">
+    <span class="q-num">Вопрос 90</span>
+    <span class="q-type">Один правильный ответ</span>
+  </div>
+  <div class="q-text">Определите воинское звание</div>
+  <div class="answers"><div class="answer wrong">❌ Полковник</div><div class="answer correct">✅ Подполковник</div><div class="answer wrong">❌ лейтенант</div></div>
+</div>
+
+</div>
+
+<div class="footer">Всего вопросов в банке: 90 • Дисциплина: БЖД</div>
+
+</body>
+</html>
